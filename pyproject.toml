@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wealthsimple-cli"
+version = "0.1.0"
+description = "Unofficial read-only Wealthsimple portfolio CLI for agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+dependencies = ["ws-api @ git+https://github.com/gboudreau/ws-api-python@79ecdee71fcdb3ca077e5e388117a4111226897d", "click>=8.1,<9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+wealthsimple-cli = "wealthsimple_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
